@@ -6,6 +6,28 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationTestTool", "Co
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToolExpand", "ToolExpand\ToolExpand.csproj", "{E05E54C4-9029-4B24-B687-EB29E1F1E6C9}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionItems", "SolutionItems", "{C1756827-6FD9-4282-A794-44A2E425C6AD}"
+	ProjectSection(SolutionItems) = preProject
+		readme.md = readme.md
+		home.png = home.png
+		serial_port_client.png = serial_port_client.png
+		http_client.png = http_client.png
+		http_server.png = http_server.png
+		modbus_curve.png = modbus_curve.png
+		rtu_master.png = rtu_master.png
+		rtu_slave.png = rtu_slave.png
+		tcp_client.png = tcp_client.png
+		tcp_master.png = tcp_master.png
+		tcp_server.png = tcp_server.png
+		tcp_slave.png = tcp_slave.png
+		udp_client.png = udp_client.png
+		websocket_client.png = websocket_client.png
+		websocket_server.png = websocket_server.png
+		atom_ui.png = atom_ui.png
+		avalonia.png = avalonia.png
+		lvc.png = lvc.png
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
