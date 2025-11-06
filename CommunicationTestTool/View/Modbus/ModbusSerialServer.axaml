@@ -1,0 +1,314 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:def="using:LiveChartsCore.Defaults"
+             xmlns:draw="clr-namespace:LiveChartsCore.SkiaSharpView.Drawing.Geometries;assembly=LiveChartsCore.SkiaSharpView"
+             xmlns:atom="using:AtomUI.Controls"
+             xmlns:vm="clr-namespace:CommunicationTestTool.ViewModel.Modbus"
+             mc:Ignorable="d" 
+             d:DesignWidth="800" 
+             d:DesignHeight="450"
+             x:DataType="vm:ModbusSerialServerViewModel"
+             x:Class="CommunicationTestTool.View.Modbus.ModbusSerialServer">
+    <Grid ColumnDefinitions="Auto, *">
+        <atom:GroupBox Grid.Column="0"
+                       HeaderTitle="串口参数"
+                       MinWidth="200"
+                       Margin="5, -10, 5, 5">
+            <Grid RowDefinitions="40, 40, 40, 40, 40, 40, Auto, *"
+                  ColumnDefinitions="50, 110"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Stretch">
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="0"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="串口号"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="1"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="数据位"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="2"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="波特率"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="3"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="停止位"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="4"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="校验位"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="5"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="站号"/>
+                <atom:LineEdit Grid.Column="1"
+                               Grid.Row="0"
+                               Watermark="请输入端口号"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch"
+                               HorizontalContentAlignment="Left"
+                               VerticalContentAlignment="Center"
+                               Text="{Binding PortName}"/>
+                <atom:NumericUpDown Grid.Column="1"
+                                    Grid.Row="1"
+                                    Increment="1"
+                                    FormatString="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Value="{Binding BaudRate}"/>
+                <atom:NumericUpDown Grid.Column="1"
+                                    Grid.Row="2"
+                                    Increment="1"
+                                    FormatString="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Value="{Binding DataBits}"/>
+                <ComboBox Grid.Column="1"
+                          Grid.Row="3"
+                          ItemsSource="{Binding StopBitsArray}"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          SelectedValue="{Binding StopBits}"/>
+                <ComboBox Grid.Column="1"
+                          Grid.Row="4"
+                          ItemsSource="{Binding ParityArray}"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          SelectedValue="{Binding Parity}"/>
+                <atom:NumericUpDown Grid.Column="1"
+                                    Grid.Row="5"
+                                    Minimum="0"
+                                    Maximum="255"
+                                    Increment="1"
+                                    FormatString="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Value="{Binding StationId}"/>
+                <atom:Button Grid.Row="6"
+                             Grid.Column="0"
+                             Grid.ColumnSpan="2"
+                             Command="{Binding OpenOrClose}"
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Center"
+                             SizeType="Large"
+                             Content="打开/关闭"/>
+            </Grid>
+        </atom:GroupBox>
+        <Grid Grid.Column="1"
+              RowDefinitions="*, 2, *">
+            <atom:GroupBox Grid.Row="0"
+                           Margin="5, -10, 5, 5"
+                           HeaderTitle="LOG"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Logs}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="Gray"
+                                        CornerRadius="4"
+                                        BorderThickness="1"
+                                        Margin="2">
+                                    <atom:TextBox Margin="2, 5"
+                                                  AcceptsReturn="True"
+                                                  AcceptsTab="True"
+                                                  IsReadOnly="True"
+                                                  Text="{Binding Message}"
+                                                  TextWrapping="NoWrap"
+                                                  MaxLines="10000"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </atom:GroupBox>
+            <GridSplitter Grid.Row="1" 
+                          Background="Gray" 
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          ResizeDirection="Rows"/>
+            <atom:GroupBox Grid.Row="2"
+                           Margin="5, 0, 5, 5"
+                           HeaderTitle="INFO"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch">
+                <Grid RowDefinitions="*, Auto">
+                    <atom:TextBox Grid.Row="0"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  HorizontalContentAlignment="Left"
+                                  VerticalContentAlignment="Top"
+                                  AcceptsReturn="True"
+                                  AcceptsTab="True"
+                                  Text="{Binding Data}"
+                                  Watermark="请输入写入数据或读取数量"
+                                  MaxLines="10000"/>
+                    <Grid Grid.Row="1"
+                          RowDefinitions="*, *">
+                        <StackPanel Grid.Row="0"
+                                    Margin="0, 5"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Left">
+                            <atom:TextBlock Margin="2, 0"
+                                            VerticalAlignment="Center"
+                                            Text="数据类型" />
+                            <ComboBox ItemsSource="{Binding DataTypes}"
+                                      VerticalAlignment="Center"
+                                      Margin="5, 0"
+                                      MinWidth="100"
+                                      SelectedValue="{Binding DataType}" />
+                            <atom:TextBlock Margin="2, 0"
+                                            VerticalAlignment="Center"
+                                            Text="数据格式" />
+                            <ComboBox ItemsSource="{Binding DataFormats}"
+                                      VerticalAlignment="Center"
+                                      Margin="5, 0"
+                                      MinWidth="100"
+                                      SelectedValue="{Binding DataFormat}" />
+                            <atom:TextBlock Margin="2, 0"
+                                            VerticalAlignment="Center"
+                                            Text="地址类型" />
+                            <ComboBox ItemsSource="{Binding AddressTypes}"
+                                      VerticalAlignment="Center"
+                                      Margin="5, 0"
+                                      MinWidth="160"
+                                      SelectedValue="{Binding AddressType}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Right">
+                            <atom:TextBlock Margin="2, 0"
+                                            VerticalAlignment="Center"
+                                            Text="开始地址" />
+                            <atom:NumericUpDown VerticalAlignment="Center"
+                                                MinWidth="120"
+                                                Watermark="地址"
+                                                Minimum="0"
+                                                Increment="1"
+                                                FormatString="0"
+                                                Value="{Binding StartAddress}" />
+                            <atom:CheckBox Content="HEX"
+                                           Margin="5, 0"
+                                           IsChecked="{Binding IsHex}" />
+                            <atom:Button Command="{Binding Read}"
+                                         VerticalAlignment="Center"
+                                         Margin="5, 0"
+                                         Content="读取" />
+                            <atom:Button Command="{Binding Write}"
+                                         VerticalAlignment="Center"
+                                         Margin="5, 0"
+                                         Content="写入" />
+                            <atom:Button VerticalAlignment="Center"
+                                         x:Name="PlotButton"
+                                         Margin="5, 0"
+                                         Command="{Binding OpenDialog}"
+                                         Content="曲线" />
+                            <atom:Dialog PlacementTarget="PlotButton"
+                                         DialogHostType="Window"
+                                         IsOpen="{Binding IsOpen, Mode=TwoWay}"
+                                         Title="实时曲线"
+                                         IsModal="False"
+                                         IsLoading="False"
+                                         IsDragMovable="True"
+                                         IsLightDismissEnabled="True"
+                                         IsResizable="True"
+                                         IsMaximizable="False"
+                                         HorizontalStartupLocation="Center"
+                                         VerticalStartupLocation="Center"
+                                         DefaultStandardButton="NoButton"
+                                         MinWidth="800"
+                                         MinHeight="500">
+                                <Grid ColumnDefinitions="130, *">
+                                    <atom:GroupBox Grid.Column="0"
+                                                   Margin="5"
+                                                   HeaderTitle="参数"
+                                                   HorizontalAlignment="Stretch"
+                                                   VerticalAlignment="Stretch">
+                                        <StackPanel>
+                                            <TextBlock HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Text="轮询周期/ms"/>
+                                            <atom:NumericUpDown VerticalAlignment="Center"
+                                                                FormatString="0"
+                                                                Increment="1"
+                                                                Minimum="1"
+                                                                Value="{Binding RealCycle}"/>
+                                            <Separator HorizontalAlignment="Stretch"
+                                                       Margin="2"/>
+                                            <atom:Button VerticalAlignment="Center"
+                                                         HorizontalAlignment="Stretch"
+                                                         Margin="5"
+                                                         Classes.isRunning="{Binding IsRunning}"
+                                                         Classes.notRunning="{Binding !IsRunning}"
+                                                         Command="{Binding StartOrStop}">
+                                                <atom:Button.Styles>
+                                                    <Style Selector="atom|Button.isRunning">
+                                                        <Setter Property="Content"
+                                                                Value="停止"/>
+                                                    </Style>
+                                                    <Style Selector="atom|Button.notRunning">
+                                                        <Setter Property="Content"
+                                                                Value="开始"/>
+                                                    </Style>
+                                                </atom:Button.Styles>
+                                            </atom:Button>
+                                            <atom:Button VerticalAlignment="Center"
+                                                         HorizontalAlignment="Stretch"
+                                                         Margin="5"
+                                                         Content="自动缩放"
+                                                         Command="{Binding AutoScale}"/>
+                                        </StackPanel>
+                                    </atom:GroupBox>
+                                    <lvc:CartesianChart Grid.Column="1"
+                                                        Margin="5"
+                                                        x:Name="LvcChart"
+                                                        HorizontalAlignment="Stretch"
+                                                        VerticalAlignment="Stretch"
+                                                        SyncContext="{Binding LockObj}"
+                                                        ZoomMode="X">
+                                        <lvc:CartesianChart.Series>
+                                            <lvc:XamlLineSeries Fill="{x:Null}"
+                                                                x:TypeArguments="def:DateTimePoint, draw:CircleGeometry"
+                                                                Values="{Binding Points}"
+                                                                LineSmoothness="0"
+                                                                GeometrySize="5"
+                                                                Stroke="{lvc:SolidColorPaint Color='#000000', StrokeWidth=1}"
+                                                                GeometryStroke="{lvc:SolidColorPaint Color='#000000', StrokeWidth=1}"/>
+                                        </lvc:CartesianChart.Series>
+                                        <lvc:CartesianChart.XAxes>
+                                            <lvc:XamlDateTimeAxis Interval="0:0:1"
+                                                                  AnimationsSpeed="0"
+                                                                  DateFormatter="DateTimeFormatter"
+                                                                  BouncingDistance="0.3"
+                                                                  SeparatorsPaint="{lvc:SolidColorPaint Color='64B4B4B4'}" />
+                                        </lvc:CartesianChart.XAxes>
+                                        <lvc:CartesianChart.YAxes>
+                                            <lvc:XamlAxis BouncingDistance="0.5"/>
+                                        </lvc:CartesianChart.YAxes>
+                                    </lvc:CartesianChart>
+                                </Grid>
+                            </atom:Dialog>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </atom:GroupBox>
+        </Grid>
+    </Grid>
+</UserControl>

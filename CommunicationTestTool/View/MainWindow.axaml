@@ -1,0 +1,324 @@
+<atom:Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:CommunicationTestTool.ViewModel"
+             xmlns:atom="using:AtomUI.Controls"
+             mc:Ignorable="d" 
+             d:DesignWidth="800" 
+             d:DesignHeight="450"
+             WindowStartupLocation="CenterScreen"
+             Height="600"
+             Width="1000"
+	         MinWidth="1000"
+             MinHeight="600"
+             x:Class="CommunicationTestTool.View.MainWindow"
+             x:DataType="local:MainWindowViewModel"
+             Title="通信测试">
+    <Grid ColumnDefinitions="0, *">
+        <!-- <ScrollViewer Grid.Column="0" -->
+        <!--               VerticalScrollBarVisibility="Auto" -->
+        <!--               HorizontalScrollBarVisibility="Auto"> -->
+        <!--     <atom:Collapse> -->
+        <!--         <atom:CollapseItem Header="添加"> -->
+        <!--             <atom:Collapse> -->
+        <!--                 <atom:CollapseItem Header="SerialPort"> -->
+        <!--                     <atom:Button Content="点击添加" -->
+        <!--                                  Tag="SP" -->
+        <!--                                  Click="MenuItem_OnClick_Add"/> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="UDP"> -->
+        <!--                     <atom:Button Content="点击添加" -->
+        <!--                                  Tag="UDP" -->
+        <!--                                  Click="MenuItem_OnClick_Add"/> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="TCP"> -->
+        <!--                     <atom:Collapse> -->
+        <!--                         <atom:CollapseItem Header="客户端"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="TCPC" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="服务器"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="TCPS" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                     </atom:Collapse> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="Modbus"> -->
+        <!--                     <atom:Collapse> -->
+        <!--                         <atom:CollapseItem Header="RTU"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="MRTU" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="TCP"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="MTCP" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="服务器"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="MS" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                     </atom:Collapse> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="Http"> -->
+        <!--                     <atom:Collapse> -->
+        <!--                         <atom:CollapseItem Header="客户端"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="HC" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="服务器"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="HS" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                     </atom:Collapse> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="Websocket"> -->
+        <!--                     <atom:Collapse> -->
+        <!--                         <atom:CollapseItem Header="客户端"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="WSC" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="服务器"> -->
+        <!--                             <atom:Button Content="点击添加" -->
+        <!--                                          Tag="WSS" -->
+        <!--                                          Click="MenuItem_OnClick_Add"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                     </atom:Collapse> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--             </atom:Collapse> -->
+        <!--         </atom:CollapseItem> -->
+        <!--         <atom:CollapseItem Header="主题"> -->
+        <!--             <atom:Collapse> -->
+        <!--                 <atom:CollapseItem Header="暗黑模式"> -->
+        <!--                     <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                    IsChecked="{Binding IsDark}" -->
+        <!--                                    Tag="0" -->
+        <!--                                    Content="点击切换"/> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="紧凑模式"> -->
+        <!--                     <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                    IsChecked="{Binding IsMargin}" -->
+        <!--                                    Tag="1" -->
+        <!--                                    Content="点击切换"/> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="开启动效"> -->
+        <!--                     <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                    IsChecked="{Binding IsMove}" -->
+        <!--                                    Tag="2" -->
+        <!--                                    Content="点击切换"/> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="开启波浪动画"> -->
+        <!--                     <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                    IsChecked="{Binding IsSlow}" -->
+        <!--                                    Tag="3" -->
+        <!--                                    Content="点击切换"/> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--                 <atom:CollapseItem Header="窗口"> -->
+        <!--                     <atom:Collapse> -->
+        <!--                         <atom:CollapseItem Header="开启全屏"> -->
+        <!--                             <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                            IsChecked="{Binding IsFull}" -->
+        <!--                                            Tag="4" -->
+        <!--                                            Content="点击切换"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="开启窗口固定"> -->
+        <!--                             <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                            IsChecked="{Binding IsStay}" -->
+        <!--                                            Tag="5" -->
+        <!--                                            Content="点击切换"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="开启最小化"> -->
+        <!--                             <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                            IsChecked="{Binding IsMin}" -->
+        <!--                                            Tag="6" -->
+        <!--                                            Content="点击切换"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="开启最大化"> -->
+        <!--                             <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                            IsChecked="{Binding IsMax}" -->
+        <!--                                            Tag="7" -->
+        <!--                                            Content="点击切换"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="开启窗口移动"> -->
+        <!--                             <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                            IsChecked="{Binding IsDrag}" -->
+        <!--                                            Tag="8" -->
+        <!--                                            Content="点击切换"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                         <atom:CollapseItem Header="开启窗口设置大小"> -->
+        <!--                             <atom:CheckBox IsCheckedChanged="MenuItem_OnIsCheckStateChanged" -->
+        <!--                                            IsChecked="{Binding IsResize}" -->
+        <!--                                            Tag="9" -->
+        <!--                                            Content="点击切换"/> -->
+        <!--                         </atom:CollapseItem> -->
+        <!--                     </atom:Collapse> -->
+        <!--                 </atom:CollapseItem> -->
+        <!--             </atom:Collapse> -->
+        <!--         </atom:CollapseItem> -->
+        <!--     </atom:Collapse> -->
+        <!-- </ScrollViewer> -->
+        <Grid Grid.Column="1"
+              RowDefinitions="Auto, *">
+            
+            <Menu Grid.Row="0"
+                       Margin="4, 0, 4, 0"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch">
+                <MenuItem Header="添加">
+                    <MenuItem Header="SerialPort"
+                                   Tag="SP"
+                                   Click="MenuItem_OnClick_Add"/>
+                    <MenuItem Header="UDP"
+                                   Tag="UDP"
+                                   Click="MenuItem_OnClick_Add"/>
+                    <MenuItem Header="TCP">
+                        <MenuItem Header="客户端"
+                                       Tag="TCPC"
+                                       Click="MenuItem_OnClick_Add"/>
+                        <MenuItem Header="服务器"
+                                       Tag="TCPS"
+                                       Click="MenuItem_OnClick_Add"/>
+                    </MenuItem>
+                    <MenuItem Header="Modbus">
+                        <MenuItem Header="RTU"
+                                       Tag="MRTU"
+                                       Click="MenuItem_OnClick_Add"/>
+                        <MenuItem Header="TCP"
+                                       Tag="MTCP"
+                                       Click="MenuItem_OnClick_Add"/>
+                        <MenuItem Header="TCP服务器"
+                                       Tag="MTCPS"
+                                       Click="MenuItem_OnClick_Add"/>
+                        <MenuItem Header="RTU服务器"
+                                  Tag="MRTUS"
+                                  Click="MenuItem_OnClick_Add"/>
+                    </MenuItem>
+                    <MenuItem Header="Http">
+                        <MenuItem Header="客户端"
+                                       Tag="HC"
+                                       Click="MenuItem_OnClick_Add"/>
+                        <MenuItem Header="服务器"
+                                       Tag="HS"
+                                       Click="MenuItem_OnClick_Add"/>
+                    </MenuItem>
+                    <MenuItem Header="Websocket">
+                        <MenuItem Header="客户端"
+                                       Tag="WSC"
+                                       Click="MenuItem_OnClick_Add"/>
+                        <MenuItem Header="服务器"
+                                       Tag="WSS"
+                                       Click="MenuItem_OnClick_Add"/>
+                    </MenuItem>
+                </MenuItem>
+                <MenuItem Header="主题">
+                    <atom:MenuItem Header="暗黑模式" 
+                                   IsChecked="{Binding IsDark, Mode=TwoWay}"
+                                   ToggleType="CheckBox"
+                                   Tag="0"
+                                   IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                    <atom:MenuItem Header="紧凑模式" 
+                                   IsChecked="{Binding IsMargin, Mode=TwoWay}"
+                                   ToggleType="CheckBox"
+                                   Tag="1"
+                                   IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                    <atom:MenuItem Header="开启动效" 
+                                   IsChecked="{Binding IsMove, Mode=TwoWay}"
+                                   ToggleType="CheckBox"
+                                   Tag="2"
+                                   IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                    <atom:MenuItem Header="开启波浪动画" 
+                                   IsChecked="{Binding IsSlow, Mode=TwoWay}"
+                                   ToggleType="CheckBox"
+                                   Tag="3"
+                                   IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                    <atom:MenuItem Header="窗口设置">
+                        <atom:MenuItem Header="开启全屏" 
+                                       ToggleType="CheckBox"
+                                       IsChecked="{Binding IsFull, Mode=TwoWay}"
+                                       Tag="4"
+                                       IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                        <atom:MenuItem Header="开启窗口固定" 
+                                       ToggleType="CheckBox"
+                                       IsChecked="{Binding IsStay, Mode=TwoWay}"
+                                       Tag="5"
+                                       IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                        <atom:MenuItem Header="开启最小化" 
+                                       ToggleType="CheckBox"
+                                       IsChecked="{Binding IsMin, Mode=TwoWay}"
+                                       Tag="6"
+                                       IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                        <atom:MenuItem Header="开启最大化" 
+                                       ToggleType="CheckBox"
+                                       IsChecked="{Binding IsMargin, Mode=TwoWay}"
+                                       Tag="7"
+                                       IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                        <atom:MenuItem Header="开启窗口移动" 
+                                       ToggleType="CheckBox"
+                                       IsChecked="{Binding IsDrag, Mode=TwoWay}"
+                                       Tag="8"
+                                       IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                        <atom:MenuItem Header="开启窗口设置大小" 
+                                       ToggleType="CheckBox"
+                                       IsChecked="{Binding IsResize, Mode=TwoWay}"
+                                       Tag="9"
+                                       IsCheckStateChanged="MenuItem_OnIsCheckStateChanged"/>
+                    </atom:MenuItem>
+                </MenuItem>
+                <MenuItem Header="关于"
+                               x:Name="About"
+                               Click="MenuItem_OnClick"/>
+            </Menu>
+            <atom:Dialog Grid.Row="1"
+                         PlacementTarget="About"
+                         x:Name="AboutDialog"
+                         IsLightDismissEnabled="False"
+                         Title="关于"
+                         IsModal="True"
+                         IsResizable="False"
+                         IsClosable="True"
+                         IsDragMovable="True"
+                         IsMaximizable="False"
+                         DialogHostType="Window"
+                         HorizontalStartupLocation="Center"
+                         VerticalOffset="45%"
+                         DefaultStandardButton="NoButton"
+                         Width="100"
+                         MinWidth="100">
+                <StackPanel Orientation="Vertical" 
+                            Spacing="10">
+                    <atom:TextBlock TextWrapping="NoWrap"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                        Design By MianMian
+                    </atom:TextBlock>
+                    <atom:Separator Title="2025-2030"
+                                    Width="150"
+                                    FontSize="10"/>
+                    <atom:TextBlock TextWrapping="NoWrap"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                        Version 1.0.0
+                    </atom:TextBlock>
+                </StackPanel>
+            </atom:Dialog>
+            <atom:CardTabControl Grid.Row="1"
+                                 x:Name="MainTab"
+                                 IsMotionEnabled="True"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"/>
+            <atom:EmptyIndicator Grid.Row="1"
+                                 x:Name="EmptyIndicator"
+                                 Description="新建连接"
+                                 PresetImage="Simple"
+                                 SizeType="Large"/>
+        </Grid>
+    </Grid>
+</atom:Window>

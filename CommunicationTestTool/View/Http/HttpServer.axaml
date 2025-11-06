@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:atom="using:AtomUI.Controls"
+             xmlns:vm="clr-namespace:CommunicationTestTool.ViewModel.Http"
+             mc:Ignorable="d" 
+             d:DesignWidth="800" 
+             d:DesignHeight="450"
+             x:DataType="vm:HttpServerViewModel"
+             x:Class="CommunicationTestTool.View.Http.HttpServer">
+    <Grid ColumnDefinitions="Auto, *">
+        <atom:GroupBox Grid.Column="0"
+                       HeaderTitle="Http服务端参数"
+                       MinWidth="200"
+                       Margin="5, -10, 5, 5">
+            <Grid RowDefinitions="40, Auto, Auto, *"
+                  ColumnDefinitions="80, 220"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Stretch">
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="0"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="本地端口"/>
+                <atom:NumericUpDown Grid.Column="1"
+                                    Grid.Row="0"
+                                    Increment="1"
+                                    FormatString="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Value="{Binding LocalPort}"/>
+                <atom:Button Grid.Row="1"
+                             Grid.Column="0"
+                             Grid.ColumnSpan="2"
+                             Margin="0, 5"
+                             Command="{Binding OpenOrClose}"
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Center"
+                             SizeType="Large"
+                             Content="打开/关闭"/>
+                <UniformGrid Grid.Row="2"
+                             Grid.Column="0"
+                             Grid.ColumnSpan="2"
+                             ColumnSpacing="5"
+                             Rows="1"
+                             Columns="3">
+                    <atom:Button Command="{Binding Edit}"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Center"
+                                 SizeType="Large"
+                                 Content="编辑"/>
+                    <atom:Button Command="{Binding Remove}"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Center"
+                                 SizeType="Large"
+                                 Content="移除"/>
+                    <atom:Button Command="{Binding Clear}"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Center"
+                                 SizeType="Large"
+                                 Content="清空"/>
+                </UniformGrid>
+                <atom:ListBox Grid.Row="3"
+                              Grid.Column="0"
+                              Grid.ColumnSpan="2"
+                              ItemsSource="{Binding Names}"
+                              SelectedValue="{Binding Name}"/>
+            </Grid>
+        </atom:GroupBox>
+        <Grid Grid.Column="1"
+              RowDefinitions="*, 2, *">
+            <atom:GroupBox Grid.Row="0"
+                           Margin="5, -10, 5, 5"
+                           HeaderTitle="LOG"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Logs}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="Gray"
+                                        CornerRadius="4"
+                                        BorderThickness="1"
+                                        Margin="2">
+                                    <atom:TextBox Margin="2, 5"
+                                                  AcceptsReturn="True"
+                                                  AcceptsTab="True"
+                                                  IsReadOnly="True"
+                                                  Text="{Binding Message}"
+                                                  TextWrapping="NoWrap"
+                                                  MaxLines="10000"/>   
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </atom:GroupBox>
+            <GridSplitter Grid.Row="1" 
+                          Background="Gray" 
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          ResizeDirection="Rows"/>
+            <atom:GroupBox Grid.Row="2"
+                           Margin="5, 0, 5, 5"
+                           HeaderTitle="INFO"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch">
+                <Grid RowDefinitions="*, 50">
+                    <atom:TextBox Grid.Row="0"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  HorizontalContentAlignment="Left"
+                                  VerticalContentAlignment="Top"
+                                  AcceptsReturn="True"
+                                  AcceptsTab="True"
+                                  Text="{Binding Data}"
+                                  Watermark="请输入发送信息"
+                                  MaxLines="10000"/>
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="*, Auto, Auto">
+                        <atom:LineEdit Grid.Column="0"
+                                       Watermark="/api/test"
+                                       HorizontalAlignment="Stretch"
+                                       VerticalAlignment="Stretch"
+                                       HorizontalContentAlignment="Left"
+                                       VerticalContentAlignment="Center"
+                                       Text="{Binding Url}"/>
+                        <atom:CheckBox Grid.Column="1"
+                                       Content="HEX"
+                                       Margin="5, 0"
+                                       IsChecked="{Binding IsHex}"/>
+                        <atom:Button Grid.Column="2"
+                                     Command="{Binding Add}"
+                                     VerticalAlignment="Center"
+                                     HorizontalAlignment="Center"
+                                     Margin="5, 0"
+                                     Content="添加"/>
+                    </Grid>
+                </Grid>
+            </atom:GroupBox>
+        </Grid>
+    </Grid>
+</UserControl>

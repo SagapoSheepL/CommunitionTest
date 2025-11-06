@@ -1,0 +1,52 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:scott="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+        xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+        xmlns:def="using:LiveChartsCore.Defaults"
+        xmlns:draw="clr-namespace:LiveChartsCore.SkiaSharpView.Drawing.Geometries;assembly=LiveChartsCore.SkiaSharpView"
+        mc:Ignorable="d"
+        Width="1800"
+        Height="400"
+        x:Class="AvaloniaCurveTest.MainWindow"
+        Title="AvaloniaCurveTest">
+    <UniformGrid Columns="2">
+        <scott:AvaPlot HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"
+                       x:Name="ScottAvaPlot" />
+        <lvc:CartesianChart x:Name="CartesianChart"
+                            ZoomMode="X">
+            <lvc:CartesianChart.SyncContext>
+                <x:Object />
+            </lvc:CartesianChart.SyncContext>
+            <lvc:CartesianChart.Title>
+                <lvc:XamlDrawnLabelVisual
+                    Text="LiveCharts"
+                    Paint="{lvc:SolidColorPaint Color='#303030'}"
+                    TextSize="25"
+                    Padding="{lvc:Padding '15'}"/>
+            </lvc:CartesianChart.Title>
+            <lvc:CartesianChart.Series>
+                <lvc:XamlLineSeries Fill="{x:Null}"
+                                    x:TypeArguments="def:DateTimePoint, draw:CircleGeometry"
+                                    x:Name="XamlLineSeries"
+                                    LineSmoothness="0"
+                                    GeometrySize="5"
+                                    Stroke="{lvc:SolidColorPaint Color='#000000',
+                                                                 StrokeCap=Round,
+                                                                 StrokeWidth=1}"
+                                    GeometryFill="{lvc:SolidColorPaint Color='#FFFFFF'}"
+                                    GeometryStroke="{lvc:SolidColorPaint Color='#000000',
+                                                                         StrokeCap=Round,
+                                                                         StrokeWidth=1}"/>
+            </lvc:CartesianChart.Series>
+            <lvc:CartesianChart.XAxes>
+                <lvc:XamlDateTimeAxis Interval="0:0:1"
+                                      x:Name="XamlDateTimeAxis"
+                                      AnimationsSpeed="0"
+                                      SeparatorsPaint="{lvc:SolidColorPaint Color='64B4B4B4'}" />
+            </lvc:CartesianChart.XAxes>
+        </lvc:CartesianChart>
+    </UniformGrid>
+</Window>

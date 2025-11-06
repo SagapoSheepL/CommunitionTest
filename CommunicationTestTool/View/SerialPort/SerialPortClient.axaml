@@ -1,0 +1,175 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:atom="using:AtomUI.Controls"
+             xmlns:vm="clr-namespace:CommunicationTestTool.ViewModel.SerialPort"
+             mc:Ignorable="d" 
+             d:DesignWidth="800" 
+             d:DesignHeight="450"
+             HorizontalAlignment="Stretch"
+             VerticalAlignment="Stretch"
+             x:DataType="vm:SerialPortClientViewModel"
+             x:Class="CommunicationTestTool.View.SerialPort.SerialPortClient">
+    <Grid ColumnDefinitions="Auto, *">
+        <atom:GroupBox Grid.Column="0"
+                       HeaderTitle="串口参数"
+                       MinWidth="200"
+                       Margin="5, -10, 5, 5">
+            <Grid RowDefinitions="40, 40, 40, 40, 40, Auto, *"
+                  ColumnDefinitions="50, 110"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Stretch">
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="0"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="串口号"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="1"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="数据位"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="2"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="波特率"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="3"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="停止位"/>
+                <atom:TextBlock Grid.Column="0"
+                                Grid.Row="4"
+                                Margin="5, 0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Text="校验位"/>
+                <atom:LineEdit Grid.Column="1"
+                               Grid.Row="0"
+                               Watermark="请输入端口号"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch"
+                               HorizontalContentAlignment="Left"
+                               VerticalContentAlignment="Center"
+                               Text="{Binding PortName}"/>
+                <atom:NumericUpDown Grid.Column="1"
+                                    Grid.Row="1"
+                                    Increment="1"
+                                    FormatString="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Value="{Binding BaudRate}"/>
+                <atom:NumericUpDown Grid.Column="1"
+                                    Grid.Row="2"
+                                    Increment="1"
+                                    FormatString="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Value="{Binding DataBits}"/>
+                <ComboBox Grid.Column="1"
+                          Grid.Row="3"
+                          ItemsSource="{Binding StopBitsArray}"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          SelectedValue="{Binding StopBits}"/>
+                <ComboBox Grid.Column="1"
+                          Grid.Row="4"
+                          ItemsSource="{Binding ParityArray}"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          SelectedValue="{Binding Parity}"/>
+                <atom:Button Grid.Row="5"
+                             Grid.Column="0"
+                             Grid.ColumnSpan="2"
+                             Command="{Binding OpenOrClose}"
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Center"
+                             SizeType="Large"
+                             Content="打开/关闭"/>
+            </Grid>
+        </atom:GroupBox>
+        <Grid Grid.Column="1"
+              RowDefinitions="*, 2, *">
+            <atom:GroupBox Grid.Row="0"
+                           Margin="5, -10, 5, 5"
+                           HeaderTitle="LOG"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Logs}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="Gray"
+                                        CornerRadius="4"
+                                        BorderThickness="1"
+                                        Margin="2">
+                                    <atom:TextBox Margin="2, 5"
+                                                  AcceptsReturn="True"
+                                                  AcceptsTab="True"
+                                                  IsReadOnly="True"
+                                                  Text="{Binding Message}"
+                                                  TextWrapping="NoWrap"
+                                                  MaxLines="10000"/> 
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </atom:GroupBox>
+            <GridSplitter Grid.Row="1" 
+                          Background="Gray" 
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          ResizeDirection="Rows"/>
+            <atom:GroupBox Grid.Row="2"
+                           Margin="5, 0, 5, 5"
+                           HeaderTitle="INFO"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch">
+                <Grid RowDefinitions="*, 50">
+                    <atom:TextBox Grid.Row="0"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Stretch"
+                                  HorizontalContentAlignment="Left"
+                                  VerticalContentAlignment="Top"
+                                  AcceptsReturn="True"
+                                  AcceptsTab="True"
+                                  Text="{Binding Data}"
+                                  Watermark="请输入发送信息"
+                                  MaxLines="10000"/>
+                    <StackPanel Grid.Row="1"
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal">
+                        <atom:CheckBox IsChecked="{Binding IsCycleReturn}"
+                                       Content="循环"/>
+                        <atom:NumericUpDown VerticalAlignment="Stretch"
+                                            MinWidth="110"
+                                            Increment="1"
+                                            Minimum="1"
+                                            FormatString="0"
+                                            Value="{Binding Cycle}"/>
+                        <atom:TextBlock Text="ms"
+                                        VerticalAlignment="Center"/>
+                        <atom:CheckBox Content="自动返回"
+                                       Margin="5, 0"
+                                       IsChecked="{Binding IsAutoReturn}"/>
+                        <atom:CheckBox Content="HEX"
+                                       Margin="5, 0"
+                                       IsChecked="{Binding IsHex}"/>
+                        <atom:Button Command="{Binding Send}"
+                                     VerticalAlignment="Center"
+                                     Margin="5, 0"
+                                     Content="发送"/>
+                    </StackPanel>
+                </Grid>
+            </atom:GroupBox>
+        </Grid>
+    </Grid>
+</UserControl>
